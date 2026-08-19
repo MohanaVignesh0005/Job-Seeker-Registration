@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Seeker Registration</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #eaf2f8;
+            color: #333;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2563eb;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .required {
+            color: red;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        textarea {
+            height: 90px;
+            resize: vertical;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .success {
+            color: green;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 5px;
+            background-color: #2563eb;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Job Seeker Registration</h1>
+
+    <p id="message"></p>
+
+    <form id="registrationForm">
+
+        <div class="form-group">
+            <label for="name">
+                Full Name <span class="required">*</span>
+            </label>
+
+            <input type="text" id="name" placeholder="Enter your full name">
+
+            <span class="error" id="nameError"></span>
+        </div>
+
+
+        <div class="form-group">
+            <label for="email">
+                Email <span class="required">*</span>
+            </label>
+
+            <input type="email" id="email" placeholder="example@email.com">
+
+            <span class="error" id="emailError"></span>
+        </div>
+
+
+        <div class="form-group">
+            <label for="phone">
+                Phone Number <span class="required">*</span>
+            </label>
+
+            <input type="text" id="phone" placeholder="10-digit phone number">
+
+            <span class="error" id="phoneError"></span>
+        </div>
+
+
+        <div class="form-group">
+            <label for="password">
+                Password <span class="required">*</span>
+            </label>
+
+            <input type="password" id="password" placeholder="Minimum 8 characters">
+
+            <span class="error" id="passwordError"></span>
+        </div>
+
+
+        <div class="form-group">
+            <label for="qualification">
+                Qualification <span class="required">*</span>
+            </label>
+
+            <input type="text" id="qualification"
+                   placeholder="e.g. B.Tech, BCA, MBA">
+
+            <span class="error" id="qualificationError"></span>
+        </div>
+
+
+        <div class="form-group">
+            <label for="skills">
+                Skills <span class="required">*</span>
+            </label>
+
+            <textarea id="skills"
+                      placeholder="e.g. HTML, CSS, JavaScript"></textarea>
+
+            <span class="error" id="skillsError"></span>
+        </div>
+
+
+        <div class="form-group">
+            <label for="resume">
+                Upload Resume <span class="required">*</span>
+            </label>
+
+            <input type="file" id="resume" accept=".pdf,.doc,.docx">
+
+            <span class="error" id="resumeError"></span>
+
+            <small>PDF, DOC or DOCX only. Maximum size: 5 MB.</small>
+        </div>
+
+
+        <button type="submit">Register</button>
+
+    </form>
+</div>
+
+
+<script>
+
+document.getElementById("registrationForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    // Get values
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let password = document.getElementById("password").value;
+    let qualification = document.getElementById("qualification").value.trim();
+    let skills = document.getElementById("skills").value.trim();
+    let resume = document.getElementById("resume").files[0];
+
+    // Clear messages
+    document.querySelectorAll(".error").forEach(function(error) {
+        error.textContent = "";
+    });
+
+    document.getElementById("message").textContent = "";
+
+    let valid = true;
+
+
+    // Name validation
+    if (name === "") {
+        document.getElementById("nameError").textContent =
+            "Name is required.";
+        valid = false;
+    }
+
+
+    // Email validation
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (email === "") {
+        document.getElementById("emailError").textContent =
+            "Email is required.";
+        valid = false;
+    }
+    else if (!emailPattern.test(email)) {
+        document.getElementById("emailError").textContent =
+            "Enter a valid email address.";
+        valid = false;
+    }
+
+
+    // Phone validation
+    let phonePattern = /^[0-9]{10}$/;
+
+    if (phone === "") {
+        document.getElementById("phoneError").textContent =
+            "Phone number is required.";
+        valid = false;
+    }
+    else if (!phonePattern.test(phone)) {
+        document.getElementById("phoneError").textContent =
+            "Enter a valid 10-digit phone number.";
+        valid = false;
+    }
+
+
+    // Password validation
+    if (password === "") {
+        document.getElementById("passwordError").textContent =
+            "Password is required.";
+        valid = false;
+    }
+    else if (password.length < 8) {
+        document.getElementById("passwordError").textContent =
+            "Password must contain at least 8 characters.";
+        valid = false;
+    }
+
+
+    // Qualification validation
+    if (qualification === "") {
+        document.getElementById("qualificationError").textContent =
+            "Qualification is required.";
+        valid = false;
+    }
+
+
+    // Skills validation
+    if (skills === "") {
+        document.getElementById("skillsError").textContent =
+            "Please enter your skills.";
+        valid = false;
+    }
+
+
+    // Resume validation
+    if (!resume) {
+
+        document.getElementById("resumeError").textContent =
+            "Please upload your resume.";
+
+        valid = false;
+
+    } else {
+
+        let allowedFiles = ["pdf", "doc", "docx"];
+        let extension = resume.name.split(".").pop().toLowerCase();
+
+        if (!allowedFiles.includes(extension)) {
+
+            document.getElementById("resumeError").textContent =
+                "Only PDF, DOC or DOCX files are allowed.";
+
+            valid = false;
+        }
+
+        if (resume.size > 5 * 1024 * 1024) {
+
+            document.getElementById("resumeError").textContent =
+                "Resume must be less than 5 MB.";
+
+            valid = false;
+        }
+    }
+
+
+    // Final result
+    if (valid) {
+
+        document.getElementById("message").textContent =
+            "Registration successful!";
+
+        document.getElementById("message").className = "success";
+
+        document.getElementById("registrationForm").reset();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
